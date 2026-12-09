@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Facade Automation – YouTube banner (light)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:2560px;height:1440px;overflow:hidden}
+body{font-family:Inter,sans-serif;color:#0f1412;
+  background:radial-gradient(1400px 900px at 75% 50%,#ffffff 0%,#f6f8f7 60%,#eef2f0 100%)}
+#facade{position:absolute;left:0;top:0;width:1500px;height:1440px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 100%);
+          mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 100%)}
+/* YouTube safe area: 1546 x 423 centered */
+#safe{position:absolute;left:507px;top:509px;width:1546px;height:423px}
+.content{position:absolute;left:360px;top:44px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:19px;letter-spacing:.16em;color:#5b6661;display:flex;align-items:center;gap:16px}
+.eyebrow i{display:inline-block;width:40px;height:3px;background:#1f8a5b}
+h1{font-weight:800;font-size:66px;line-height:1.08;letter-spacing:-.025em;margin-top:22px}
+h1 mark{background:#3fe88f;color:#0f1412;padding:0 14px;border-radius:12px}
+.sub{font-size:24px;color:#4d5853;margin-top:20px}
+.chips{display:flex;gap:14px;margin-top:26px}
+.chips span{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:500;padding:8px 20px;border:1.5px solid #cfd6d2;border-radius:999px;background:#fff}
+.brand{position:absolute;right:20px;top:40px;font-weight:700;font-size:24px;letter-spacing:-.01em}
+.brand sup{color:#1fbf6f;font-size:14px}
+.pill{position:absolute;right:20px;bottom:50px;background:#0f1412;color:#fff;border-radius:999px;padding:14px 28px;display:flex;align-items:center;gap:18px;font-weight:600;font-size:21px}
+.pill b{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:17px;color:#3fe88f}
+</style></head><body>
+<svg id="facade" viewBox="0 0 1500 1440" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9d3cf"/><stop offset=".55" stop-color="#e4ebe8"/><stop offset="1" stop-color="#f4f7f6"/>
+    </linearGradient>
+    <linearGradient id="glassA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7f8d88"/><stop offset="1" stop-color="#b9c5c0"/>
+    </linearGradient>
+    <linearGradient id="glassB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a7b4af"/><stop offset="1" stop-color="#e9eeec"/>
+    </linearGradient>
+  </defs>
+  <rect width="1500" height="1440" fill="url(#sky)"/>
+  <!-- tower face A: steep perspective wall -->
+  <polygon points="0,0 820,0 1500,1440 0,1440" fill="url(#glassB)" opacity=".55"/>
+  <polygon points="0,0 380,0 900,1440 0,1440" fill="url(#glassA)" opacity=".55"/>
+  <g stroke="#ffffff" stroke-opacity=".55" fill="none" id="grid"></g>
+  <g stroke="#5d6b66" stroke-opacity=".35" fill="none" id="grid2"></g>
+  <!-- bright edge -->
+  <line x1="380" y1="0" x2="900" y2="1440" stroke="#fff" stroke-width="6" stroke-opacity=".9"/>
+  <line x1="820" y1="0" x2="1500" y2="1440" stroke="#fff" stroke-width="3" stroke-opacity=".6"/>
+</svg>
+<script>
+// draw curtain-wall mullions / transoms in perspective
+const ns='http://www.w3.org/2000/svg';
+const g=document.getElementById('grid'), g2=document.getElementById('grid2');
+function L(p,x1,y1,x2,y2,w){const l=document.createElementNS(ns,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('stroke-width',w);p.appendChild(l)}
+// face B (between edges): vertical mullions converge upward
+for(let i=1;i<9;i++){const t=i/9;L(g,380+t*440,0,900+t*600,1440,2.5)}
+// transoms on face B: lines across, spacing grows downward
+for(let k=0;k<18;k++){const y=Math.pow(k/17,1.6)*1440;const xa=380+(900-380)*y/1440, xb=820+(1500-820)*y/1440;L(g,xa,y-40*(k/17),xb,y+60,2)}
+// face A (left): darker panels
+for(let i=1;i<6;i++){const t=i/6;L(g2,t*380,0,t*900,1440,2)}
+for(let k=0;k<14;k++){const y=Math.pow(k/13,1.5)*1440;L(g2,0,y+80,380+(520)*y/1440,y,2)}
+</script>
+<div id="safe">
+  <div class="brand">Facade Automation<sup>®</sup></div>
+  <div class="content">
+    <div class="eyebrow"><i></i>FAÇADE ENGINEERING × COMPUTATIONAL DESIGN</div>
+    <h1>From façade design<br>to <mark>fabrication files</mark>, automated.</h1>
+    <div class="sub">Curtain walls · Skylights &amp; domes · Aluminium systems · Flashing · Glass</div>
+    <div class="chips"><span>Tekla</span><span>Logikal</span><span>AutoCAD</span><span>Rhino</span><span>Grasshopper</span></div>
+  </div>
+  <div class="pill">Facade Automation <b>facadeautomation.com</b></div>
+</div>
+</body></html>
